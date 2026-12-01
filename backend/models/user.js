@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
@@ -28,15 +27,4 @@ const userSchema = new mongoose.Schema({
     },
 })
 
-=======
-const mongoose = require("mongoose");
-
-const userSchema = new mongoose.Schema({
-    name:String,
-    email:String,
-    password:String,
-    age: Number
-})
-
->>>>>>> e6dafb9f88d4979efe8624d86e3c7119fd23e4d8
 module.exports=mongoose.model("User",userSchema); 
