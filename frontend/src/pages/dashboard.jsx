@@ -1,43 +1,33 @@
-<<<<<<< HEAD
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom"
-
-
+import API from "../component/api";
 
 function Dashboard(){
+
     const location = useLocation();
-    const [userdata, setUserdata] = useState();
-    function displaydata(){
-    setUserdata(location.state);
-    console.log(userdata)   
+    const [userdata, setUserdata] = useState("");
+
+    //function displaydata(){
+    //setUserdata(location)
+    // console.log(userdata)
+    //}
+    useEffect(()=>{
+       setUserdata(location.state);
+    },[]) 
+
+    const checkendpoint = async ()=>{
+        const response = await API.get("/api/get");
+        console.log(response.data);
+       
     }
-return(
-    <div>
-        <h1>Dashboard</h1>
-        <button onClick={displaydata}>button</button>
-    </div>
+
+    return(
+     <>
+    <div>{userdata.email}</div>
+    <div>{userdata.password}</div>
+    <button onClick={checkendpoint}>Button</button>
+    </>
     );
 }
-export default Dashboard
-=======
-import { useState } from "react";
-import { useLocation } from "react-router-dom"
 
-
-
-function Dashboard(){
-    const location = useLocation();
-    const [userdata, setUserdata] = useState();
-    function displaydata(){
-    setUserdata(location.state);
-    console.log(userdata)   
-    }
-return(
-    <div>
-        <h1>Dashboard</h1>
-        <button onClick={displaydata}>button</button>
-    </div>
-    );
-}
-export default Dashboard
->>>>>>> e6dafb9f88d4979efe8624d86e3c7119fd23e4d8
+export default Dashboard;

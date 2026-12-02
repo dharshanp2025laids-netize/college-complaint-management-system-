@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import API from '../component/api'
@@ -15,7 +14,7 @@ function Login() {
         password:""
     })
     const location = useLocation()
-    const registerdata = location.state
+
 
     function handleChange(e){
         e.preventDefault();
@@ -30,16 +29,17 @@ function Login() {
         try{
            const response = await API.post("/api/users/login", logindata)
            if(response.data.success === true){
-               alert("login success");
-             navigate("/dashboard",{state: response.data.user})
+            localStorage.setItem("token",response.data.token)
+            alert("login success");
+            navigate("/dashboard",{state: response.data.user})
            }
-       } catch(error){
+       }catch(error){
          console.log(error.response.data);
       }
     };
   return (
-   <div className="min-h-screen flex items-center justify-center  ">
-    <div className="w-full max-w-md bg-blue p-6 rounded-x1 ">
+   <div className="min-h-screen flex items-center justify-center ">
+    <div className="w-full max-w-md bg-blue p-6 rounded-x1 shadow-1g">
         <h1 className="text-2xl font-bold text-center mb-6">Login Page</h1>
           <br></br>
             <form onSubmit={handleSubmit} className="space-y-0">
