@@ -8,6 +8,7 @@ function Student(){
             <nav>
                 <Link to={"/faculty/faclutydashboard"}>faclutydashboard</Link>
                 <Link to={"/facluty/facultycomplaints"}>facultycomplaint </Link>
+                <Link to={"/faculty/facultylogin"}>facultylogin</Link>
             </nav>
             <Outlet/>
         </div>

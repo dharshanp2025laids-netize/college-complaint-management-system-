@@ -8,6 +8,7 @@ function Hostel(){
             <nav>
                 <Link to={"/hostel/hosteldashboard"}>hosteldashboard</Link>
                 <Link to={"/hostel/hostelcomplaints"}>hostelomplaint </Link>
+                <Link to={"/hostel/hostellogin"}>hostellogin</Link>
             </nav>
             <Outlet/>
         </div>
